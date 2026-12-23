@@ -1,8 +1,8 @@
 class MaaCliBeta < Formula
   desc "Command-line tool for MAA (MaaAssistantArknights)"
   homepage "https://github.com/MaaAssistantArknights/maa-cli/"
-  url "https://github.com/MaaAssistantArknights/maa-cli/archive/refs/tags/v0.7.8.tar.gz"
-  sha256 "4d49965fd486579c0f1d3f5a79a0252d022d92261f56ecc48d239f14bba29cc1"
+  url "https://github.com/MaaAssistantArknights/maa-cli/archive/refs/tags/v0.7.9.tar.gz"
+  sha256 "69efcf0a3206a5f0ec24599f69d59decdd1b017c4d951e3948e83b0f9b0f63a0"
   license "AGPL-3.0-only"
 
   livecheck do
@@ -11,12 +11,12 @@ class MaaCliBeta < Formula
   end
 
   bottle do
-    root_url "https://github.com/MaaAssistantArknights/homebrew-tap/releases/download/maa-cli-beta-0.7.8"
-    sha256 cellar: :any, arm64_golden_gate: "8d8d471a1896d38637c5183d10617fdecc1fbe65d6661931d25fe8702025ef1a"
-    sha256 cellar: :any, arm64_tahoe:       "6ad10c97a21ea2c8165bf2e21764ac30467e74116a605316d51c773449ee180a"
-    sha256 cellar: :any, arm64_sequoia:     "81a7da52fb9a2c2e2b1aa3843e8b593afa8874bd2038bf254bca34859a077d47"
-    sha256 cellar: :any, arm64_linux:       "f0079ab6660ac20f8f0feeaf80444723ac48cc9798efe5a1a63abd05f53561b4"
-    sha256 cellar: :any, x86_64_linux:      "ec9b6f6cf49c45d903cb57c23548da468d23942e1d09e0c4e76122fad7203a95"
+    root_url "https://github.com/MaaAssistantArknights/homebrew-tap/releases/download/maa-cli-beta-0.7.9"
+    sha256 cellar: :any, arm64_golden_gate: "d8adc9e6abbd9eec7a3f2ae2dda4c097e74294552f7b92f9f9ec03a2196246a6"
+    sha256 cellar: :any, arm64_tahoe:       "c495a817948e49aed79383cb41dfa04e4831d2b5d93c138edbd439a56b0b86ee"
+    sha256 cellar: :any, arm64_sequoia:     "2c248c30fc8e33933e5379bf09922d2e5a0b3bc3778fcaefd8e2177f2b631530"
+    sha256 cellar: :any, arm64_linux:       "27df331b4a5cd3ce45fb5db1126faf482e13a7d36f50b47d0af94a0250e411f0"
+    sha256 cellar: :any, x86_64_linux:      "b1c8c9c1168f835a351e86210b2312c0e23c4a03457022a6a4afc0d9e4b4a21a"
   end
 
   option "without-git2", "Don't build with libgit2 resource updater backend"

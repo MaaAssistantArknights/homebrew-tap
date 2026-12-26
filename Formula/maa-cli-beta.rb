@@ -19,15 +19,10 @@ class MaaCliBeta < Formula
     sha256 cellar: :any, x86_64_linux:      "b1c8c9c1168f835a351e86210b2312c0e23c4a03457022a6a4afc0d9e4b4a21a"
   end
 
-  option "without-git2", "Don't build with libgit2 resource updater backend"
+  option "without-gix", "Don't build with built-in Git implementation for resource updates"
   option "without-core-installer", "Don't build with core installer"
 
   depends_on "rust" => :build
-
-  # openssl is always required on Linux
-  # while it's only required on macOS when building with git2
-  depends_on "openssl@4" if OS.linux? || build.with?("git2")
-  uses_from_macos "zlib"
 
   conflicts_with "maa-cli", because: "both provide maa"
 
@@ -36,10 +31,9 @@ class MaaCliBeta < Formula
     ENV["CARGO_PROFILE_RELEASE_LTO"] = "true"
     ENV["CARGO_PROFILE_RELEASE_STRIP"] = "true"
     ENV["MAA_VERSION"] = version.to_s
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4") if OS.linux? || build.with?("git2")
 
     features = []
-    features += ["git2", "git2/vendored-libgit2"] if build.with? "git2"
+    features += ["gix"] if build.with? "gix"
     features += ["core_installer"] if build.with? "core-installer"
 
     package_path = "crates/maa-cli"

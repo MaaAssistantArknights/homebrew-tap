@@ -19,7 +19,6 @@ class MaaCliBeta < Formula
     sha256 cellar: :any,                 x86_64_linux:      "be830f6aadb6d0026a60ab5819546c1e8ac8c5769ff90cb58ba1268952afd31e"
   end
 
-  option "without-gix", "Don't build with built-in Git implementation for resource updates"
   option "without-core-installer", "Don't build with core installer"
 
   depends_on "rust" => :build
@@ -32,14 +31,9 @@ class MaaCliBeta < Formula
     ENV["CARGO_PROFILE_RELEASE_STRIP"] = "true"
     ENV["MAA_VERSION"] = version.to_s
 
-    features = []
-    features += ["gix"] if build.with? "gix"
-    features += ["core_installer"] if build.with? "core-installer"
-
-    package_path = "crates/maa-cli"
-
-    system "cargo", "install", "--no-default-features",
-      "--features", features.join(","), *std_cargo_args(path: package_path)
+    args = ["--no-default-features"]
+    args += ["--features", "core_installer"] if build.with? "core-installer"
+    system "cargo", "install", *args, *std_cargo_args(path: "crates/maa-cli")
     {
       bash_completion/"maa"      => "bash",
       zsh_completion/"_maa"      => "zsh",

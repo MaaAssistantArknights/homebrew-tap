@@ -1,8 +1,8 @@
 class MaaCliBeta < Formula
   desc "Command-line tool for MAA (MaaAssistantArknights)"
   homepage "https://github.com/MaaAssistantArknights/maa-cli/"
-  url "https://github.com/MaaAssistantArknights/maa-cli/archive/refs/tags/v0.8.0-beta.1.tar.gz"
-  sha256 "bb8a25752e2712309eca74c66a524ed65e9ee102b79965be6d24a2e9163bdc1f"
+  url "https://github.com/MaaAssistantArknights/maa-cli/archive/refs/tags/v0.8.0-beta.3.tar.gz"
+  sha256 "4e58fa50093f2ec2fc2253836e7e10d3c7d98a43f91ebaa92b0347e95f9360d8"
   license "AGPL-3.0-only"
 
   livecheck do

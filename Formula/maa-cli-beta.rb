@@ -1,8 +1,8 @@
 class MaaCliBeta < Formula
   desc "Command-line tool for MAA (MaaAssistantArknights)"
   homepage "https://github.com/MaaAssistantArknights/maa-cli/"
-  url "https://github.com/MaaAssistantArknights/maa-cli/archive/refs/tags/v0.8.0-beta.1.tar.gz"
-  sha256 "bb8a25752e2712309eca74c66a524ed65e9ee102b79965be6d24a2e9163bdc1f"
+  url "https://github.com/MaaAssistantArknights/maa-cli/archive/refs/tags/v0.8.0-beta.3.tar.gz"
+  sha256 "4e58fa50093f2ec2fc2253836e7e10d3c7d98a43f91ebaa92b0347e95f9360d8"
   license "AGPL-3.0-only"
 
   livecheck do
@@ -11,15 +11,14 @@ class MaaCliBeta < Formula
   end
 
   bottle do
-    root_url "https://github.com/MaaAssistantArknights/homebrew-tap/releases/download/maa-cli-beta-0.8.0-beta.1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f2a7999314bbbd63e5262bb130411cd6566a2ea082b2132e7e9e31e3e01f7480"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f72221db2af6a3c152e546ce85ae046007856f0b310f8238804fb105315ca160"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ea14616c623c4b17460b631a5c6c907931d24542ba632c71a03d708da3aadcb7"
-    sha256 cellar: :any,                 arm64_linux:       "f2523d1f0e98436a5d35c11c887450849117ace4da5ba45743266535f25e8428"
-    sha256 cellar: :any,                 x86_64_linux:      "be830f6aadb6d0026a60ab5819546c1e8ac8c5769ff90cb58ba1268952afd31e"
+    root_url "https://github.com/MaaAssistantArknights/homebrew-tap/releases/download/maa-cli-beta-0.8.0-beta.3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9db9a5978f80d7619a77be7b579a4daffe51190a1487c5d006a1064873e577b0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "302bda591f6109cc331cf31761d6affa171f726bf6ab59c03a97c8d51128aefe"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "735a99cec333ef1719226f3518bd37cc8a8e191b0ed45796b08e2423d6618c80"
+    sha256 cellar: :any,                 arm64_linux:       "ccc4d1f90362e41678e7fd6c1e6c0ffea38282113f1da71ea81dc21b378d0c78"
+    sha256 cellar: :any,                 x86_64_linux:      "a4a31d25ada72f68134dfc4a71b6a72d1b56e001302bf16d7295ae5a1688f5f9"
   end
 
-  option "without-gix", "Don't build with built-in Git implementation for resource updates"
   option "without-core-installer", "Don't build with core installer"
 
   depends_on "rust" => :build
@@ -32,14 +31,9 @@ class MaaCliBeta < Formula
     ENV["CARGO_PROFILE_RELEASE_STRIP"] = "true"
     ENV["MAA_VERSION"] = version.to_s
 
-    features = []
-    features += ["gix"] if build.with? "gix"
-    features += ["core_installer"] if build.with? "core-installer"
-
-    package_path = "crates/maa-cli"
-
-    system "cargo", "install", "--no-default-features",
-      "--features", features.join(","), *std_cargo_args(path: package_path)
+    args = ["--no-default-features"]
+    args += ["--features", "core_installer"] if build.with? "core-installer"
+    system "cargo", "install", *args, *std_cargo_args(path: "crates/maa-cli")
     {
       bash_completion/"maa"      => "bash",
       zsh_completion/"_maa"      => "zsh",
